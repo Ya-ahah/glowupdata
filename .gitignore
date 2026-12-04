@@ -13,3 +13,4 @@ essais/
 # Tes propres fichiers de données et leurs fiches : à garder chez toi
 *.meta.md
 !exemples/produits_exemple.meta.md
+.taste-skill/
