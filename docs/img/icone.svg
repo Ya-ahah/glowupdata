@@ -1,1 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="v" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#29E3FF"/><stop offset=".45" stop-color="#8B5CFF"/><stop offset=".75" stop-color="#FF6BD6"/><stop offset="1" stop-color="#C8FF3C"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="#09090D"/><g transform="rotate(-18 32 32)"><rect x="27" y="7" width="10" height="19" rx="2.5" fill="#E4E1F2"/><rect x="17" y="25" width="30" height="33" rx="8" fill="url(#v)"/><rect x="21.5" y="30" width="4" height="15" rx="2" fill="#fff" opacity=".7"/></g></svg>
+<svg width="280" height="280" viewBox="0 0 280 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="280" height="280" rx="26" fill="#F4E6CF"/>
+<g clip-path="url(#c)">
+<rect x="22" y="22" width="236" height="236" rx="14" fill="#15110E"/>
+<path d="M148.2 244C128 244 110.5 241 95.7 235C80.9 229 69.3 219.9 60.9 207.7C52.5 195.5 47.9 180.1 47.1 161.5C46.9 153.3 46.8 144.4 46.8 134.8C46.8 125.2 46.9 116.1 47.1 107.5C47.9 89.7 52.5 75 60.9 63.4C69.5 51.6 81.3 42.8 96.3 37C111.3 31 128.6 28 148.2 28C164 28 178.2 29.8 190.8 33.4C203.4 36.8 214.2 41.6 223.2 47.8C232.2 54 239.1 61.2 243.9 69.4C248.7 77.4 251.2 85.9 251.4 94.9C251.4 96.7 250.7 98.3 249.3 99.7C248.1 100.9 246.6 101.5 244.8 101.5H178.5C176.3 101.5 174.5 101.2 173.1 100.6C171.9 100 170.8 99.2 169.8 98.2C169 97.2 167.8 95.8 166.2 94C164.8 92 162.7 90.3 159.9 88.9C157.1 87.3 153.2 86.5 148.2 86.5C140.8 86.5 135.2 88.4 131.4 92.2C127.6 95.8 125.5 101.4 125.1 109C124.5 125.6 124.5 142.6 125.1 160C125.5 169 127.8 175.5 132 179.5C136.2 183.5 142 185.5 149.4 185.5C154.4 185.5 158.8 184.8 162.6 183.4C166.4 182 169.4 179.7 171.6 176.5C173.8 173.3 174.9 169.2 174.9 164.2V163.9H160.8C158.6 163.9 156.7 163.1 155.1 161.5C153.5 159.9 152.7 158 152.7 155.8V122.5C152.7 120.3 153.5 118.4 155.1 116.8C156.7 115.2 158.6 114.4 160.8 114.4H243.3C245.5 114.4 247.4 115.2 249 116.8C250.6 118.4 251.4 120.3 251.4 122.5V161.5C251.4 179.5 247 194.6 238.2 206.8C229.4 219 217.2 228.3 201.6 234.7C186.2 240.9 168.4 244 148.2 244Z" fill="url(#g)"/>
+<rect x="22" y="150" width="236" height="7" fill="#15110E"/>
+<rect x="22" y="166" width="236" height="7" fill="#15110E"/>
+<rect x="22" y="182" width="236" height="7" fill="#15110E"/>
+<rect x="22" y="198" width="236" height="7" fill="#15110E"/>
+<rect x="22" y="214" width="236" height="7" fill="#15110E"/>
+<rect x="22" y="230" width="236" height="7" fill="#15110E"/>
+<rect x="22" y="246" width="236" height="7" fill="#15110E"/>
+</g>
+<defs>
+<linearGradient id="g" x1="149" y1="-40" x2="149" y2="316" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC83D"/><stop offset="0.333333" stop-color="#FF8B1F"/><stop offset="0.666667" stop-color="#F2542D"/><stop offset="1" stop-color="#C9213A"/>
+</linearGradient>
+<clipPath id="c"><rect x="22" y="22" width="236" height="236" rx="14" fill="white"/></clipPath>
+</defs>
+</svg>
