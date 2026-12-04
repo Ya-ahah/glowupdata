@@ -1,0 +1,5 @@
+sku;ref_fournisseur;libelle;cat_id;marque;px_ht;px_ttc;tva;cout_achat;poids;dim_lxlxh;stock_dispo;statut;ean;date_maj;ca_12m
+TSH-001;FR-88213;T-shirt coton bio blanc M;12;Maison Lin;16,58;19,90;20;6,10;180;30x25x2;142;A;3760123450012;2026-11-02;14,2
+TSH-002;FR-88214;T-shirt coton bio noir L;12;Maison Lin;16,58;19,90;20;6,10;185;30x25x2;0;R;3760123450029;2026-10-28;9,8
+LIV-104;ED-5521;Livre « Cuisine du marché »;47;Éd. Saveurs;27,49;29,00;5,5;14,00;0,9;24x17x3;37;A;9782123456780;2026-11-15;3,1
+CAS-310;AS-0091;Casque audio sans fil;23;Sonora;74,99;89,99;20;38,50;0,32;20x18x9;8;N;4006381333931;2026-11-20;21,7

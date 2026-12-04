@@ -1,0 +1,15 @@
+# Fichiers du Mac
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Traces et sorties locales (jamais dans le dépôt)
+journal/
+fiches/
+essais/
+
+# Tes propres fichiers de données et leurs fiches : à garder chez toi
+*.meta.md
+!exemples/produits_exemple.meta.md

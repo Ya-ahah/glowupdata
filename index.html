@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GlowUpData</title>
+<style>
+:root{
+  --bg:#F4F6FA; --surface:#FFFFFF; --sunk:#EBEEF5; --line:#DDE2EC;
+  --ink:#141B2D; --muted:#6A7387; --accent:#2E54E6; --accent-ink:#FFFFFF; --accent-soft:#E3E9FD;
+  --ok:#1E8A5A; --ok-soft:#DDF3E8; --warn:#B26A00; --warn-soft:#FCEFD8; --bad:#C2413A; --bad-soft:#FBE3E1;
+  --l-same:#2E54E6; --l-conv:#E07A12; --l-calc:#8A3FD1; --l-belong:#5B8A85;
+  --f-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1320; --surface:#171C2C; --sunk:#1F2538; --line:#2C3450;
+  --ink:#E8ECF6; --muted:#9AA3BA; --accent:#7D98FF; --accent-ink:#0F1320; --accent-soft:#232E55;
+  --ok:#4CC98E; --ok-soft:#173326; --warn:#F0B055; --warn-soft:#3A2C14; --bad:#F08079; --bad-soft:#3D1D1C;
+  --l-same:#7D98FF; --l-conv:#F59A45; --l-calc:#B78AF0; --l-belong:#86B5AF; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.mono{font-family:var(--f-mono);font-size:.9em}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:18px}
+.brand{font-family:var(--f-display);font-weight:700;font-size:17px}
+.steps{display:flex;gap:6px}
+.steps button{border:0;width:28px;height:28px;border-radius:50%;background:var(--sunk);color:var(--muted);font-size:12px;font-weight:600}
+.steps button[aria-current="step"]{background:var(--accent);color:var(--accent-ink)}
+.steps button:disabled{opacity:.4;cursor:default}
+main{min-height:calc(100vh - 80px);display:grid}
+.screen{align-self:center;padding-block:32px 80px}
+.screen[hidden],[hidden]{display:none!important}
+.center{max-width:560px;margin:0 auto;display:grid;gap:24px;justify-items:center;text-align:center}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;letter-spacing:-.015em;margin:0}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.1;font-weight:700}
+h2{font-size:clamp(22px,4vw,30px);line-height:1.2;font-weight:700}
+h3{font-size:16px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)} .small{font-size:14px}
+.btn{border:0;border-radius:12px;padding:14px 24px;font-weight:600;font-size:16px;transition:transform .12s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.link{border:0;background:none;padding:6px;color:var(--muted);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.chip.C{background:var(--ok-soft);color:var(--ok)} .chip.G{background:var(--warn-soft);color:var(--warn)} .chip.U{background:var(--bad-soft);color:var(--bad)}
+.dropzone{width:100%;border:2px dashed var(--line);border-radius:20px;background:var(--surface);padding:56px 24px;display:grid;gap:6px;cursor:pointer;transition:border-color .15s,background .15s}
+.dropzone:hover,.dropzone.over{border-color:var(--accent);background:var(--accent-soft)}
+.dropzone strong{font-size:18px}
+.spinner{width:28px;height:28px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--accent);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:12px;padding:12px 16px;font-size:15px}
+.ring{width:180px;height:180px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .val{position:absolute;inset:0;display:grid;place-items:center}
+.ring strong{font-family:var(--f-display);font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.ring small{display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.counts{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;font-size:15px}
+.counts b{font-variant-numeric:tabular-nums}
+.counts .C b{color:var(--ok)} .counts .G b{color:var(--warn)} .counts .U b{color:var(--bad)}
+.detail{margin-top:40px;display:grid;gap:14px}
+.seg{display:inline-flex;background:var(--sunk);border-radius:10px;padding:3px;justify-self:center}
+.seg button{border:0;background:none;padding:7px 16px;border-radius:8px;font-size:14px;color:var(--muted);font-weight:500}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+.list{list-style:none;margin:0;padding:6px;max-height:520px;overflow:auto}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer}
+.list li:hover{background:var(--sunk)} .list li.sel{background:var(--accent-soft)}
+.fiche{padding:18px;display:grid;gap:12px;text-align:left}
+.fiche p{font-size:15px}
+.linkpill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:3px 8px;margin:2px 4px 2px 0;font-size:13px}
+.linkpill i{width:10px;height:3px;border-radius:2px}
+.mapbox{overflow-x:auto;padding:8px}
+.map{width:100%;min-width:600px;height:auto;display:block}
+.map .edge{stroke-width:2.2;fill:none;transition:opacity .15s}
+.map .node rect{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.map .node text{font-family:var(--f-mono);font-size:12px;fill:var(--ink)}
+.map .node.entity rect{fill:var(--sunk);stroke:var(--ink)}
+.map .node.entity text{font-family:var(--f-display);font-weight:700;font-size:14px}
+.map .node{cursor:pointer} .map .node.sel rect{stroke:var(--accent);stroke-width:2.5}
+.map.focus .edge{opacity:.1} .map.focus .edge.on{opacity:1}
+.map.focus .node{opacity:.3} .map.focus .node.on{opacity:1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;padding:10px 14px;font-size:12px;color:var(--muted);justify-content:center}
+.legend span{display:inline-flex;align-items:center;gap:6px} .legend i{width:16px;height:3px;border-radius:2px}
+.tunnel{max-width:560px;margin:0 auto;display:grid;gap:28px}
+.livebar{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;border-radius:999px;background:var(--sunk);overflow:hidden}
+.bar div{height:100%;background:var(--accent);border-radius:999px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.livebar strong{font-family:var(--f-display);font-size:20px;font-variant-numeric:tabular-nums;min-width:3ch;text-align:right}
+.q{display:grid;gap:20px}
+.gain{justify-self:start;background:var(--ok-soft);color:var(--ok);font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}
+.answers{display:grid;gap:10px}
+.answers>button{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:15px 18px;font-weight:600}
+.answers>button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.precise{display:flex;gap:8px}
+.precise input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px;font:inherit}
+.qfoot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px}
+.plus{font-family:var(--f-display);font-size:56px;color:var(--ok);font-weight:700;line-height:1}
+.checks{display:grid;gap:6px;max-height:380px;overflow:auto;text-align:left}
+.checks label{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer}
+.checks input{margin-top:5px;accent-color:var(--accent)}
+.more{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.reveal{width:100%;text-align:left}
+.reveal pre{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:var(--f-mono);font-size:12px;overflow:auto;max-height:340px;margin:0;white-space:pre}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.2s;pointer-events:none;z-index:20;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.pastebox{width:100%;display:grid;gap:10px}
+.pastebox textarea{width:100%;min-height:160px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:12px;font-family:var(--f-mono);font-size:13px;resize:vertical}
+.files{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ftab{display:inline-flex;gap:8px;align-items:center;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:14px}
+.ftab b{font-family:var(--f-display);font-variant-numeric:tabular-nums;color:var(--muted)}
+.ftab.on{border-color:var(--accent);background:var(--accent-soft)} .ftab.on b{color:var(--accent)}
+.filelist{width:100%;display:grid;gap:10px;text-align:left}
+.frow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.detail{margin-top:48px}
+.crumbs{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:-12px}
+.crumbs span{font-size:11px;font-weight:700;border-radius:999px;padding:2px 7px;background:var(--sunk);color:var(--muted);font-variant-numeric:tabular-nums;transition:all .3s}
+.crumbs span.now{background:var(--ok-soft);color:var(--ok);font-size:12px;padding:3px 9px}
+.crumbs span.done{width:8px;height:8px;padding:0;background:var(--ok);font-size:0}
+.crumbs span.skip{width:8px;height:8px;padding:0;background:var(--line);font-size:0}
+</style></head>
+<body>
+<header><div class="wrap">
+  <div class="brand">GlowUpData</div>
+  <nav class="steps" aria-label="Étapes">
+    <button data-go="deposer" aria-label="Déposer">1</button>
+    <button data-go="resultat" aria-label="Résultat" disabled>2</button>
+    <button data-go="ameliorer" aria-label="Améliorer" disabled>3</button>
+    <button data-go="brancher" aria-label="Brancher" disabled>4</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="screen" id="s-deposer">
+    <div class="center" id="dropIntro">
+      <h1>Une petite beauté pour tes données ?</h1>
+      <p class="muted" style="margin-top:-12px">Dépose ton fichier, ton IA te dira merci.</p>
+      <label class="dropzone" id="dropzone" for="file">
+        <strong>Glisse ton fichier ici</strong>
+        <span class="muted small">CSV, Excel, JSON, YAML… ou colle tes données</span>
+        <input type="file" id="file" multiple accept=".csv,.tsv,.txt,.xlsx,.xlsm,.json,.jsonl,.ndjson,.yaml,.yml" hidden>
+      </label>
+      <div class="pastebox" id="pasteBox" hidden>
+        <textarea id="pasteIn" placeholder="Colle ici un tableau copié depuis Excel, un CSV, du JSON…"></textarea>
+        <button class="btn primary" id="pasteGo">Analyser</button>
+      </div>
+      <div class="err" id="err" hidden></div>
+      <button class="link" id="pasteLink">Coller des données</button>
+    </div>
+    <div class="center" id="loading" hidden>
+      <div class="spinner"></div>
+      <p id="loadTitle">Lecture…</p>
+      <p class="muted small" id="loadSub"></p>
+    </div>
+  </section>
+
+  <section class="screen" id="s-resultat" hidden>
+    <div class="center">
+      <div class="files" id="fileTabs" hidden></div>
+      <div class="err small" id="err2" hidden></div>
+      <div class="ring" aria-label="Score AI ready">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--sunk)" stroke-width="10"/><circle id="ringArc" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .8s cubic-bezier(.2,.8,.2,1)"/></svg>
+        <div class="val"><div><strong id="scoreNum">0</strong><small>AI ready</small></div></div>
+      </div>
+      <div class="counts">
+        <span class="C"><b id="cC">0</b> sûrs</span>
+        <span class="G"><b id="cG">0</b> devinés</span>
+        <span class="U"><b id="cU">0</b> à éclaircir</span>
+      </div>
+      <p class="muted small" id="explain"></p>
+      <div class="ctas">
+        <button class="btn primary" data-go="ameliorer" id="ctaImprove">Améliorer le score</button>
+        <button class="btn dark" data-go="brancher">Brancher à mon IA</button>
+      </div>
+    </div>
+    <div class="detail" id="detail">
+      <div class="seg" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="carte">Carte</button>
+        <button role="tab" aria-selected="false" data-tab="liste">Colonnes</button>
+      </div>
+      <div class="split">
+        <div class="box" id="tab-carte">
+          <div class="mapbox"><svg class="map" id="map" viewBox="0 0 900 520" role="img" aria-label="Carte des liens"></svg></div>
+          <div class="legend">
+            <span><i style="background:var(--l-same)"></i>identique</span>
+            <span><i style="background:var(--l-conv)"></i>converti</span>
+            <span><i style="background:var(--l-calc)"></i>calculé à partir de</span>
+            <span><i style="background:var(--l-belong)"></i>appartient à</span>
+          </div>
+          <p class="small muted" id="mapNote" style="text-align:center;padding:0 14px 12px"></p>
+        </div>
+        <div class="box" id="tab-liste" hidden><ul class="list" id="colRows"></ul></div>
+        <aside class="box fiche" id="fiche" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-ameliorer" hidden>
+    <div class="tunnel">
+      <p class="small muted" id="tFile" hidden></p>
+      <div class="crumbs" id="crumbs" aria-label="Questions restantes"></div>
+      <div class="livebar"><div class="bar"><div id="tBar" style="width:0%"></div></div><strong id="tScore">0</strong></div>
+      <div class="q" id="qcard"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="s-brancher" hidden>
+    <div class="center">
+      <h1>Donne ce contexte à ton IA</h1>
+      <p class="muted">Copie, puis colle au début de ta conversation.</p>
+      <button class="btn primary" id="copyCtx">Copier pour mon IA</button>
+      <div id="single">
+        <p class="small muted" id="whereMeta"></p>
+        <div class="more">
+          <button class="link" id="showFinder">Montrer dans le Finder</button>
+          <button class="link" id="showMd">Voir le fichier</button>
+        </div>
+      </div>
+      <div class="filelist" id="multi" hidden>
+        <h3 id="multiTitle"></h3>
+        <div id="multiRows"></div>
+      </div>
+      <div class="reveal" id="mdBox" hidden><p class="small muted" id="mdName"></p><pre id="mdView"></pre></div>
+    </div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+// Jeton secret donné par app.py à chaque lancement : sans lui, le serveur refuse tout appel.
+{const JETON="__JETON__",f0=window.fetch.bind(window);window.fetch=(u,o={})=>f0(u,{...o,headers:{...(o.headers||{}),"X-Jeton":JETON}})}
+const LT={identique:{l:"identique à",c:"var(--l-same)"},converti:{l:"converti de",c:"var(--l-conv)"},calcule_a_partir_de:{l:"calculé à partir de",c:"var(--l-calc)"},appartient_a:{l:"appartient à",c:"var(--l-belong)"}};
+// plusieurs fichiers : chacun a sa fiche ; F / ID / INFO pointent sur le fichier affiché
+let FAILS=[], FILES=[], cur=0, F=null, ID=null, INFO=null, selected=null, queue=[], qi=0;
+function setCur(i){cur=i;({fiche:F,id:ID,info:INFO}=FILES[i]);selected=null}
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("show"),2400)}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text);toast(msg)}catch(e){toast("Copie impossible ici.")}}
+async function api(path,body){const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});return r.json()}
+const plural=(n,w)=>`${n} ${w}${n>1?"s":""}`;
+
+/* ---------- Score : vérifié sur les données ou confirmé par un humain ---------- */
+const colOf=(f,n)=>f.colonnes.find(c=>c.nom===n);
+const col=n=>colOf(F,n);
+const confirmed=c=>c.confiance==="confirme_humain";
+const openQs=f=>f.questions.filter(q=>!q.traitee);
+const doubtfulIn=(f,c)=>!c.sens||openQs(f).some(q=>q.colonnes_concernees.includes(c.nom));
+const doubtful=c=>doubtfulIn(F,c);
+function elements(f){
+  const e=[];
+  f.colonnes.forEach(c=>{e.push({ok:confirmed(c),col:c.nom});c.liens.forEach(l=>e.push({ok:l.preuve==="calcul"||confirmed(c),col:c.nom}))});
+  return e;
+}
+function scoreOf(f){const e=elements(f);return e.length?Math.round(100*e.filter(x=>x.ok).length/e.length):0}
+const score=()=>scoreOf(F);
+function gainFor(names){
+  const e=elements(F),before=e.filter(x=>x.ok).length,after=e.filter(x=>x.ok||names.includes(x.col)).length;
+  return Math.round(100*after/e.length)-Math.round(100*before/e.length);
+}
+function status(c){return confirmed(c)?"C":doubtful(c)?"U":"G"}
+const stLabel={C:"Confirmée",G:"Devinée",U:"À éclaircir"};
+
+/* ---------- Navigation ---------- */
+const SCREENS=["deposer","resultat","ameliorer","brancher"];
+function go(name){
+  if(!SCREENS.includes(name)||(!F&&name!=="deposer"))name="deposer";
+  SCREENS.forEach(s=>$("#s-"+s).hidden=s!==name);
+  document.querySelectorAll(".steps button").forEach(b=>{b.setAttribute("aria-current",b.dataset.go===name?"step":"false");b.disabled=!F&&b.dataset.go!=="deposer"});
+  if(name==="resultat")renderResult();
+  if(name==="ameliorer"){buildQueue();renderQ()}
+  if(name==="brancher")renderBrancher();
+  window.scrollTo({top:0});
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b&&!b.disabled){e.preventDefault();go(b.dataset.go)}});
+
+/* ---------- 1. Déposer (un ou plusieurs fichiers, traités un par un) ---------- */
+function showErr(m){$("#err").innerHTML=m;$("#err").hidden=!m}
+async function analyseOne(item,n,total,t0){
+  $("#loadTitle").textContent=total>1?`Fichier ${n} sur ${total} · ${item.name}`:`Lecture de ${item.name}…`;
+  const headers=item.pasted?{"X-Colle":"1"}:{"X-Nom":encodeURIComponent(item.name)};
+  const r=await fetch("/api/analyser",{method:"POST",headers,body:item.pasted?item.text:item.file});
+  const d=await r.json();
+  if(!r.ok)throw new Error(d.erreur||"Petit raté. Réessaie.");
+  return {fiche:d.fiche,id:d.id,info:d};
+}
+async function analyse(items){
+  if(!items.length)return;
+  showErr("");$("#pasteBox").hidden=true;
+  $("#dropIntro").hidden=true;$("#loading").hidden=false;
+  const t0=Date.now();let lots="";
+  const tick=setInterval(()=>{const s=Math.round((Date.now()-t0)/1000);
+    if(s%3===0)fetch("/api/progression").then(r=>r.json()).then(p=>{lots=p.lots>1?` · partie ${p.lot} sur ${p.lots}`:""}).catch(()=>{});
+    $("#loadSub").textContent=`Le modèle lit tes colonnes depuis ${s} s${lots}. Compte 1 à 3 minutes par fichier.`},1000);
+  const done=[],fails=[];
+  for(let i=0;i<items.length;i++){
+    try{done.push(await analyseOne(items[i],i+1,items.length))}
+    catch(e){fails.push(e.message==="Failed to fetch"?`${esc(items[i].name)} : GlowUpData ne répond plus, relance-le.`:esc(e.message))}
+  }
+  clearInterval(tick);$("#dropIntro").hidden=false;$("#loading").hidden=true;
+  if(fails.length)showErr(fails.join("<br>"));
+  FAILS=fails;done.forEach(x=>x.debut=scoreOf(x.fiche));if(done.length){FILES=done;setCur(0);go("resultat")}
+}
+$("#file").onchange=e=>{analyse([...e.target.files].map(f=>({file:f,name:f.name})));e.target.value=""};
+const dz=$("#dropzone");
+["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove("over")}));
+dz.addEventListener("drop",e=>analyse([...e.dataTransfer.files].map(f=>({file:f,name:f.name}))));
+$("#pasteLink").onclick=()=>{$("#pasteBox").hidden=false;$("#pasteIn").focus()};
+$("#pasteGo").onclick=()=>{const t=$("#pasteIn").value.trim();if(!t){$("#pasteIn").focus();return}analyse([{pasted:true,text:t,name:"données collées"}])};
+document.addEventListener("paste",e=>{
+  if($("#s-deposer").hidden||e.target.id==="pasteIn")return;
+  const t=e.clipboardData.getData("text");if(!t)return;
+  e.preventDefault();$("#pasteBox").hidden=false;$("#pasteIn").value=t;$("#pasteGo").focus();
+});
+
+/* ---------- 2. Résultat ---------- */
+function renderTabs(el,onPick){
+  el.hidden=FILES.length<2;
+  el.innerHTML=FILES.map((x,i)=>`<button class="ftab${i===cur?" on":""}" data-file="${i}"><span>${esc(x.fiche.source)}</span><b>${scoreOf(x.fiche)}</b></button>`).join("");
+  el.querySelectorAll("[data-file]").forEach(b=>b.onclick=()=>{setCur(+b.dataset.file);onPick()});
+}
+function renderResult(){
+  renderTabs($("#fileTabs"),renderResult);
+  $("#err2").innerHTML=FAILS.length?`Pas lu : ${FAILS.join("<br>")}`:"";$("#err2").hidden=!FAILS.length;
+  const s=score();$("#scoreNum").textContent=s;
+  requestAnimationFrame(()=>$("#ringArc").style.strokeDashoffset=326.7*(1-s/100));
+  const proven=F.colonnes.reduce((n,c)=>n+c.liens.filter(l=>l.preuve==="calcul").length,0);
+  $("#cC").textContent=proven+F.colonnes.filter(confirmed).length;
+  $("#cG").textContent=F.colonnes.filter(c=>status(c)==="G").length;
+  $("#cU").textContent=F.colonnes.filter(c=>status(c)==="U").length;
+  $("#explain").textContent=`Le score compte ce qui est sûr : les liens entre colonnes vérifiés sur tes ${F.nb_lignes} lignes, et ce que tu confirmes. Ce que l'IA devine ne compte pas encore.`;
+  buildQueue();$("#ctaImprove").hidden=!queue.length;
+  $("#colRows").innerHTML=F.colonnes.map(c=>{const st=status(c);return `<li data-col="${esc(c.nom)}" tabindex="0" class="${selected===c.nom?"sel":""}"><span class="mono">${esc(c.nom)}</span><span class="chip ${st}">${stLabel[st]}</span></li>`}).join("");
+  drawMap();renderFiche();
+}
+$("#colRows").addEventListener("click",e=>{const r=e.target.closest("[data-col]");if(r)select(r.dataset.col)});
+$("#colRows").addEventListener("keydown",e=>{const r=e.target.closest("[data-col]");if(r&&e.key==="Enter")select(r.dataset.col)});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b));
+  $("#tab-liste").hidden=b.dataset.tab!=="liste";$("#tab-carte").hidden=b.dataset.tab!=="carte";
+});
+function select(id){selected=id;document.querySelectorAll("#colRows [data-col]").forEach(r=>r.classList.toggle("sel",r.dataset.col===id));drawMap();renderFiche()}
+function allLinks(f=F){const out=[];f.colonnes.forEach(c=>c.liens.forEach(l=>out.push({a:c.nom,b:l.vers,t:l.type,p:l.preuve})));return out}
+function pill(id,t){return `<button class="linkpill" data-sel="${esc(id)}"><i style="background:${LT[t].c}"></i><span class="mono">${esc(id)}</span></button>`}
+function renderFiche(){
+  const f=$("#fiche");
+  if(!selected||!col(selected)){f.innerHTML=`<p class="muted small">Clique sur une colonne pour voir sa fiche.</p>`;return}
+  const c=col(selected),st=status(c);
+  const out=c.liens.map(l=>`<div class="small"><span class="muted">${LT[l.type].l}</span> ${pill(l.vers,l.type)}${l.preuve==="calcul"?` <span class="chip C">vérifié</span>`:""}</div>`).join("");
+  const inc=allLinks().filter(l=>l.b===c.nom).map(l=>pill(l.a,l.t)).join("");
+  f.innerHTML=`<div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3 class="mono" style="font-family:var(--f-mono)">${esc(c.nom)}</h3><span class="chip ${st}">${stLabel[st]}</span></div>
+  <p>${esc(c.sens||"Sens inconnu")}${c.unite?` <span class="muted">· ${esc(c.unite)}</span>`:""}</p>
+  ${c.synonymes?.length?`<p class="small muted">Aussi appelé : ${c.synonymes.map(esc).join(", ")}</p>`:""}
+  ${c.valeurs_possibles?.length?`<p class="small muted">Codes : ${c.valeurs_possibles.map(esc).join(", ")}</p>`:""}
+  ${out}${inc?`<div class="small"><span class="muted">utilisé par</span> ${inc}</div>`:""}`;
+}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-sel]");if(p&&F)select(p.dataset.sel)});
+function drawMap(){
+  // la carte montre les colonnes reliées ; les autres restent dans l'onglet « Colonnes »
+  const svg=$("#map"),L=allLinks(),onMap=F.colonnes.filter(c=>c.liens.length||L.some(l=>l.b===c.nom));
+  const n=onMap.length,H=Math.max(420,Math.min(900,n*30)),cx=450,cy=H/2,rx=360,ry=H/2-40,pos={},on=new Set();
+  svg.setAttribute("viewBox",`0 0 900 ${H}`);
+  onMap.forEach((c,i)=>{const a=-Math.PI/2+2*Math.PI*i/n;pos[c.nom]=[cx+rx*Math.cos(a),cy+ry*Math.sin(a)]});
+  if(selected){on.add(selected);L.forEach(l=>{if(l.a===selected||l.b===selected){on.add(l.a);on.add(l.b)}})}
+  svg.classList.toggle("focus",!!selected&&!!pos[selected]);
+  let h="";
+  L.forEach(l=>{if(!pos[l.a]||!pos[l.b])return;const[x1,y1]=pos[l.a],[x2,y2]=pos[l.b];const mx=(x1+x2)/2*0.75+cx*0.25,my=(y1+y2)/2*0.75+cy*0.25;
+    const isOn=selected&&(l.a===selected||l.b===selected);
+    h+=`<path class="edge${isOn?" on":""}" d="M${x1},${y1} Q${mx},${my} ${x2},${y2}" stroke="${LT[l.t].c}" ${l.p!=="calcul"?'stroke-dasharray="5 5"':""}/>`;});
+  const nm=F.source.length>26?F.source.slice(0,24)+"…":F.source,w0=Math.max(160,nm.length*8+30);
+  h+=`<g class="node entity"><rect x="${cx-w0/2}" y="${cy-20}" width="${w0}" height="40" rx="10"/><text x="${cx}" y="${cy+5}" text-anchor="middle">${esc(nm)}</text></g>`;
+  onMap.forEach(c=>{const[x,y]=pos[c.nom],w=Math.max(70,c.nom.length*7.4+34),st=status(c);
+    const dot=st==="C"?"var(--ok)":st==="U"?"var(--bad)":"var(--warn)";
+    h+=`<g class="node${selected===c.nom?" sel":""}${on.has(c.nom)?" on":""}" data-sel="${esc(c.nom)}" tabindex="0" role="button" aria-label="${esc(c.nom)}">
+      <rect x="${x-w/2}" y="${y-14}" width="${w}" height="28" rx="8"/><circle cx="${x-w/2+12}" cy="${y}" r="4" fill="${dot}"/>
+      <text x="${x+6}" y="${y+4}" text-anchor="middle">${esc(c.nom)}</text></g>`;});
+  svg.innerHTML=h;
+  const rest=F.colonnes.length-n;
+  $("#mapNote").textContent=!n?"Aucun lien trouvé entre les colonnes de ce fichier.":rest?`${plural(rest,"colonne")} sans lien, à voir dans l'onglet « Colonnes ». Trait plein : vérifié sur tes données.`:"Trait plein : vérifié sur tes données.";
+}
+
+/* ---------- 3. Améliorer ---------- */
+function buildQueue(){
+  const qs=openQs(F).filter(q=>!q.passee&&q.colonnes_concernees.some(n=>!confirmed(col(n))));
+  qs.sort((a,b)=>gainFor(b.colonnes_concernees)-gainFor(a.colonnes_concernees));
+  queue=qs.map(q=>({kind:"q",q}));
+  if(F.colonnes.some(c=>!confirmed(c)&&!doubtful(c)))queue.push({kind:"batch"});
+  qi=0;
+}
+function setLive(){const s=score();$("#tScore").textContent=s;$("#tBar").style.width=s+"%";$("#tFile").hidden=FILES.length<2;$("#tFile").textContent=F.source}
+function nextFileWithWork(){for(let k=1;k<FILES.length;k++){const i=(cur+k)%FILES.length,f=FILES[i].fiche;if(scoreOf(f)<100)return i}return -1}
+function renderCrumbs(){
+  const el=$("#crumbs");
+  el.hidden=queue.length<2;
+  el.innerHTML=queue.map((it,i)=>{
+    if(it.state)return `<span class="${it.state}" title="${it.state==="done"?"Faite":"Passée"}"></span>`;
+    const g=it.kind==="batch"?gainFor(F.colonnes.filter(c=>!confirmed(c)&&!doubtful(c)).map(c=>c.nom)):gainFor(it.q.colonnes_concernees);
+    return `<span class="${i===qi?"now":""}">+${g}</span>`}).join("");
+}
+function renderQ(){
+  setLive();const box=$("#qcard");
+  while(queue[qi]&&queue[qi].kind==="q"&&queue[qi].q.colonnes_concernees.every(n=>confirmed(col(n)))){queue[qi].state=queue[qi].state||"done";qi++}
+  const item=queue[qi];
+  if(item&&item.kind==="batch"){item.cols=F.colonnes.filter(c=>!confirmed(c)&&!doubtful(c));if(!item.cols.length){item.state="done";qi++;return renderQ()}}
+  renderCrumbs();
+  if(!item){
+    const s=score(),d=FILES[cur].debut,nx=nextFileWithWork(),reste=FILES.filter((x,i)=>i!==cur&&scoreOf(x.fiche)<100).length;
+    const titre=s>d?"Tu as grandement amélioré la compréhension de tes données.":"Rien de changé pour ce fichier.";
+    box.innerHTML=`<div class="center"><h2>${titre}</h2>
+      <p class="muted">Pour <span class="mono">${esc(F.source)}</span> : score ${d} → <b style="color:var(--ink)">${s}</b>.</p>
+      ${reste?`<p class="muted small">${reste>1?`Il te reste ${reste} autres fichiers à améliorer.`:"Il te reste un autre fichier à améliorer."}</p>`:""}
+      <div class="ctas">${nx>=0?`<button class="btn primary" id="nextFile">Fichier suivant : ${esc(FILES[nx].fiche.source)}</button>`:""}<button class="btn ${nx>=0?"dark":"primary"}" data-go="brancher">${nx>=0?"Arrêter et brancher à mon IA":"Brancher à mon IA"}</button></div></div>`;
+    if(nx>=0)$("#nextFile").onclick=()=>{setCur(nx);buildQueue();renderQ()};
+    return}
+  if(item.kind==="batch"){
+    const g=()=>gainFor([...box.querySelectorAll("input:checked")].map(i=>i.value));
+    box.innerHTML=`<span class="gain" id="bgain"></span><h2>Le reste, c'est juste ?</h2>
+    <div class="checks">${item.cols.map(c=>`<label><input type="checkbox" value="${esc(c.nom)}" checked><span><span class="mono">${esc(c.nom)}</span> · ${esc(c.sens)}${c.unite?` <span class="muted">(${esc(c.unite)})</span>`:""}</span></label>`).join("")}</div>
+    <div class="answers"><button id="bok">Oui, valider la sélection</button></div>
+    <p class="muted small">Décoche ce qui est faux : ça restera « deviné ».</p>
+    <div class="qfoot"><span></span><button class="link" data-go="resultat">Arrêter</button></div>`;
+    const upd=()=>$("#bgain").textContent=`+${g()} points`;upd();
+    box.querySelectorAll("input").forEach(i=>i.onchange=upd);
+    $("#bok").onclick=()=>{const before=score();confirmCols([...box.querySelectorAll("input:checked")].map(i=>i.value));celebrate(before)};
+    return;
+  }
+  const q=item.q,g=gainFor(q.colonnes_concernees);
+  box.innerHTML=`<span class="gain">+${g} points</span><h2>${esc(q.question)}</h2>
+   <p class="muted small" style="margin-top:-8px">Colonnes : <span class="mono">${q.colonnes_concernees.map(esc).join(", ")}</span></p>
+   <div class="answers">${q.choix.map((o,i)=>`<button data-ans="${i}">${esc(o)}</button>`).join("")}
+   ${q.choix.length?`<button data-other>Autre réponse</button>`:""}
+   <div class="precise" id="precBox" ${q.choix.length?"hidden":""}><input id="precIn" placeholder="Ta réponse"><button class="btn primary" data-ans="p">OK</button></div></div>
+   <div class="qfoot"><button class="link" id="copyQ">Demander à un collègue</button><div><button class="link" id="skipQ">Passer</button><button class="link" data-go="resultat">Arrêter</button></div></div>`;
+  box.querySelectorAll("[data-ans]").forEach(b=>b.onclick=()=>answer(q,b.dataset.ans));
+  const other=box.querySelector("[data-other]");if(other)other.onclick=()=>{$("#precBox").hidden=false;$("#precIn").focus()};
+  $("#precIn").onkeydown=e=>{if(e.key==="Enter")answer(q,"p")};
+  $("#copyQ").onclick=()=>copy(`Petite question sur nos données (${F.source}, colonnes ${q.colonnes_concernees.join(", ")}) : ${q.question}`,"Question copiée");
+  $("#skipQ").onclick=()=>{q.passee=true;item.state="skip";qi++;renderQ()};
+}
+function confirmCols(names){names.forEach(n=>{const c=col(n);if(c)c.confiance="confirme_humain"})}
+function celebrate(before){
+  save();
+  $("#qcard").innerHTML=`<div class="center"><div class="plus">+${Math.max(0,score()-before)}</div></div>`;
+  if(queue[qi])queue[qi].state="done";renderCrumbs();
+  qi++;setTimeout(()=>{setLive();renderQ()},700);
+}
+function answer(q,i){
+  let rep;
+  if(i==="p"){rep=$("#precIn").value.trim();if(!rep){$("#precIn").focus();return}}
+  else rep=q.choix[+i];
+  const before=score(),file=FILES[cur];
+  q.traitee=true;
+  F.reponses.push({question:q.question,reponse:rep,colonnes:q.colonnes_concernees});
+  confirmCols(q.colonnes_concernees);
+  // le modèle réécrit le sens des colonnes concernées en tâche de fond (aucune donnée envoyée)
+  api("/api/integrer",{question:q.question,reponse:rep,colonnes:q.colonnes_concernees.map(col)}).then(d=>{
+    (d.colonnes||[]).forEach(u=>{const c=colOf(file.fiche,u.nom);if(c){c.sens=u.sens||c.sens;c.unite=u.unite??c.unite}});saveFile(file);
+  }).catch(()=>{});
+  celebrate(before);
+}
+
+/* ---------- 4. Brancher ---------- */
+function saveFile(x){api("/api/enregistrer",{id:x.id,fiche:x.fiche,score:scoreOf(x.fiche)}).catch(()=>{})}
+function save(){saveFile(FILES[cur])}
+function ctxOf(f){
+  const L=[`Voici comment lire le fichier « ${f.source} » (${f.nb_lignes} lignes). Fiche GlowUpData, score AI ready ${scoreOf(f)}/100.`,"","Colonnes :"];
+  f.colonnes.forEach(c=>L.push(`- ${c.nom} : ${c.sens||"sens inconnu"}${c.unite?` (${c.unite})`:""}${c.synonymes?.length?`. Aussi appelé : ${c.synonymes.join(", ")}`:""}${c.valeurs_possibles?.length?`. Codes : ${c.valeurs_possibles.join(", ")}`:""}${confirmed(c)?"":" [deviné, à vérifier]"}`));
+  const proofs=f.colonnes.flatMap(c=>{const by={};c.liens.filter(l=>l.preuve==="calcul").forEach(l=>(by[l.type]=by[l.type]||[]).push(l.vers));return Object.entries(by).map(([t,v])=>`- ${c.nom} ${LT[t].l} ${v.join(" et ")}`)});
+  if(proofs.length)L.push("","Liens vérifiés sur toutes les lignes du fichier :",...proofs);
+  const belong=allLinks(f).filter(l=>l.t==="appartient_a").map(l=>`- ${l.a} appartient à ${l.b}`);
+  if(belong.length)L.push("","Rattachements (devinés) :",...belong);
+  if(f.reponses.length)L.push("","Précisions confirmées par une personne qui connaît les données :",...f.reponses.map(r=>`- ${r.question} → ${r.reponse}`));
+  if(f.nuances.length)L.push("","Points d'attention :",...f.nuances.map(n=>`- ${n}`));
+  return L.join("\n");
+}
+function where(x){return x.info.a_cote?`rangée à côté de ton fichier`:`rangée dans ${esc(x.info.dossier)}`}
+async function showMd(i){
+  const b=$("#mdBox"),x=FILES[i];
+  if(!b.hidden&&b.dataset.i==String(i)){b.hidden=true;return}
+  b.dataset.i=i;b.hidden=false;$("#mdName").innerHTML=`<span class="mono">${esc(x.info.meta)}</span>`;
+  $("#mdView").textContent=await (await fetch("/api/fichier?id="+x.id)).text();
+}
+function renderBrancher(){
+  const many=FILES.length>1;
+  $("#single").hidden=many;$("#multi").hidden=!many;$("#mdBox").hidden=true;
+  $("#copyCtx").textContent=many?`Copier les ${FILES.length} fichiers pour mon IA`:"Copier pour mon IA";
+  if(!many){$("#whereMeta").innerHTML=`Fiche ${where(FILES[0])} : <span class="mono">${esc(INFO.meta)}</span>`;return}
+  $("#multiTitle").textContent=`${FILES.length} fichiers traités`;
+  $("#multiRows").innerHTML=FILES.map((x,i)=>`<div class="frow"><div><span class="mono">${esc(x.fiche.source)}</span><span class="small muted"> · score ${scoreOf(x.fiche)} · fiche ${where(x)}</span></div>
+    <div><button class="link" data-copy="${i}">Copier</button><button class="link" data-md="${i}">Voir</button><button class="link" data-finder="${i}">Finder</button></div></div>`).join("");
+  $("#multiRows").querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copy(ctxOf(FILES[+b.dataset.copy].fiche),"Copié. Colle-le dans ton IA."));
+  $("#multiRows").querySelectorAll("[data-md]").forEach(b=>b.onclick=()=>showMd(+b.dataset.md));
+  $("#multiRows").querySelectorAll("[data-finder]").forEach(b=>b.onclick=()=>api("/api/montrer",{id:FILES[+b.dataset.finder].id}));
+}
+$("#copyCtx").onclick=()=>copy(FILES.map(x=>ctxOf(x.fiche)).join("\n\n---\n\n"),"Copié. Colle-le dans ton IA.");
+$("#showFinder").onclick=()=>api("/api/montrer",{id:ID});
+$("#showMd").onclick=()=>showMd(cur);
+
+go("deposer");
+})();
+</script>
+</body></html>
