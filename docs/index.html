@@ -37,10 +37,10 @@
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;overflow-x:clip;background:var(--bg)}
 body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:var(--step-body);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip;position:relative}
-/* Fond : nuit bleue unie, le dégradé pixelisé vit dans le héros et la fin */
+/* Fond : nuit bleue ; la lumière arrive en formes diffuses à partir du 3e bloc */
 html{background:#040919}
 /* Gros grain par-dessus tout */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:overlay;
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:overlay;image-rendering:pixelated;background-size:360px 360px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
@@ -70,8 +70,8 @@ code{font-family:var(--f-mono);font-size:.9em}
 .btn:active{transform:scale(.96)}
 
 /* Héros : affiche plein écran, texte blanc posé sur la lumière */
-.hero{text-align:center;min-height:calc(100svh - 92px);padding-block:clamp(40px,8vh,110px) clamp(140px,22vh,240px);display:grid;justify-items:center;align-content:center;gap:34px;isolation:isolate}
-.hero::before{content:"";position:absolute;top:-92px;bottom:0;left:50%;width:100vw;transform:translateX(-50%);z-index:-1;background:linear-gradient(180deg,rgba(4,9,25,0) 82%,#040919),url(img/fond.jpg) center bottom/cover no-repeat;pointer-events:none}
+.hero{text-align:center;min-height:calc(100svh - 92px);padding-block:clamp(40px,8vh,110px) clamp(72px,12vh,140px);display:grid;justify-items:center;align-content:center;gap:34px;isolation:isolate}
+
 .hero h1{font-size:var(--step-hero);line-height:.92;letter-spacing:-.06em}
 .hero h1 .l{display:block;overflow:hidden;padding:.04em .1em .1em}
 .hero h1 .l span{display:block;white-space:nowrap}
@@ -90,7 +90,7 @@ code{font-family:var(--f-mono);font-size:.9em}
 
 /* Sections : le fond reste visible, adouci par un voile sombre */
 section{padding-block:var(--section);position:relative;isolation:isolate;background:var(--voile)}
-section.clair{background:linear-gradient(180deg,#040919,#071233 50%,#040919)}
+section.clair{background:none}
 .titre{text-align:center;display:grid;justify-items:center;gap:20px;margin-bottom:clamp(48px,7vh,80px)}
 .titre h2{font-size:var(--step-head)}
 .titre p{font-size:var(--step-lead);max-width:40ch;line-height:1.45;color:var(--muted)}
@@ -163,8 +163,7 @@ table.csv th{color:var(--ciel);font-weight:600}
 @keyframes pulse{50%{opacity:.35}}
 
 /* Installer : affiche finale, la lumière revient (côté droit) */
-.installer{text-align:center;overflow:hidden;background:none}
-.installer::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#040919,transparent 30%),url(img/fond.jpg) center bottom/cover no-repeat;transform:scaleX(-1)}
+.installer{text-align:center;background:none;padding-bottom:clamp(140px,20vh,220px)}
 .installer .titre p{color:var(--ink)}
 .installer .cmd{margin:0 auto}
 .apres-cmd{max-width:62ch;margin:36px auto 0;color:var(--glace)}
@@ -173,6 +172,18 @@ table.csv th{color:var(--ciel);font-weight:600}
 .fin .logo b{color:#fff}.fin .logo span{color:var(--glace)}
 .pied{font-size:var(--step-small);color:var(--glace);display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
 .pied a:hover{color:#fff}
+
+
+/* Formes de lumière : grandes taches organiques, floues et granuleuses */
+.formes{position:absolute;inset:-25% 0;pointer-events:none;z-index:-1;overflow-x:clip}
+.anneau{position:absolute;display:block;border-radius:50%;border:clamp(14px,2vw,34px) solid rgba(200,228,255,.8);filter:blur(clamp(10px,1.4vw,22px));box-shadow:0 0 120px 30px rgba(80,140,255,.45),inset 0 0 90px 20px rgba(80,140,255,.35);animation:flotte var(--t,30s) ease-in-out infinite alternate}
+.f{position:absolute;display:block;filter:blur(var(--flou,80px));border-radius:var(--r,62% 38% 55% 45%/48% 60% 40% 52%);animation:flotte var(--t,26s) ease-in-out infinite alternate}
+.f.royal{background:radial-gradient(closest-side,#2456E6,rgba(20,58,190,.55) 60%,transparent)}
+.f.nuit{background:radial-gradient(closest-side,#0F2A8F,rgba(10,30,102,.5) 60%,transparent)}
+.f.ciel{background:radial-gradient(closest-side,#9CC8FF,rgba(92,150,245,.5) 60%,transparent)}
+.f.blanc{background:radial-gradient(closest-side,#F4FAFF,rgba(200,228,255,.7) 45%,rgba(120,170,255,.25) 75%,transparent)}
+@keyframes flotte{50%{border-radius:42% 58% 38% 62%/58% 42% 60% 40%;transform:translate(2%,-3%) rotate(8deg) scale(1.04)}100%{border-radius:55% 45% 62% 38%/40% 55% 45% 60%;transform:translate(-2%,2%) rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.f,.anneau{animation:none}}
 
 /* Mouvement : discret, et coupé si l'utilisateur le demande */
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
@@ -216,6 +227,7 @@ table.csv th{color:var(--ciel);font-weight:600}
 
 <main>
 <div class="frame hero">
+  <div class="formes" aria-hidden="true"><i class="f nuit" style="width:60vw;height:42vw;top:10%;right:-18%;opacity:.55;--flou:110px"></i><i class="f nuit" style="width:45vw;height:30vw;top:55%;left:-15%;opacity:.4;--flou:120px;--t:32s"></i></div>
   <h1><span class="l"><span>Une petite beauté</span></span><span class="l"><span>pour tes données&nbsp;?</span></span></h1>
   <p class="lead rv" style="--d:500ms">GlowUpData lit ton fichier et écrit, à côté, une fiche qui explique chaque colonne à ton IA.</p>
   <div class="cmd irise rv" style="--d:600ms">
@@ -280,7 +292,7 @@ table.csv th{color:var(--ciel);font-weight:600}
   </ol>
 </div></section>
 
-<section><div class="frame bloc">
+<section><div class="formes" aria-hidden="true"><i class="f royal" style="width:70vw;height:52vw;top:12%;left:-18%;--flou:90px"></i><i class="f ciel" style="width:38vw;height:30vw;top:30%;left:-4%;--flou:70px;--t:20s"></i><i class="f blanc" style="width:30vw;height:18vw;top:62%;left:-6%;--flou:55px;--r:70% 30% 60% 40%/35% 65% 35% 65%;--t:18s"></i><i class="f nuit" style="width:40vw;height:50vw;top:5%;right:-10%;opacity:.8;--flou:120px"></i></div><div class="frame bloc">
   <figure class="rv" style="margin:0">
     <div class="collector">
       <img src="img/score.png" width="1400" height="800" loading="lazy" alt="Écran de résultat de GlowUpData : score AI ready de 28, avec 5 colonnes sûres, 13 devinées et 0 à éclaircir, et les boutons Améliorer le score et Brancher à mon IA.">
@@ -299,7 +311,7 @@ table.csv th{color:var(--ciel);font-weight:600}
   </div>
 </div></section>
 
-<section style="padding-top:0"><div class="frame bloc inverse">
+<section style="padding-top:0"><div class="formes" aria-hidden="true"><i class="f royal" style="width:62vw;height:48vw;top:6%;right:-16%;--flou:95px;--t:30s"></i><i class="anneau" style="width:26vw;height:26vw;top:8%;right:-6%;--t:40s"></i><i class="f blanc" style="width:34vw;height:14vw;top:66%;right:2%;--flou:50px;--r:80% 20% 70% 30%/50% 70% 30% 50%;--t:22s"></i><i class="f ciel" style="width:22vw;height:30vw;top:30%;left:-8%;opacity:.55;--flou:80px"></i></div><div class="frame bloc inverse">
   <div class="texte">
     <h2 class="rv">Tes données restent chez toi</h2>
     <p class="grand rv" style="--d:80ms">Le modèle d'IA tourne sur ton Mac. Rien ne part sur Internet.</p>
@@ -313,7 +325,7 @@ table.csv th{color:var(--ciel);font-weight:600}
   </div>
 </div></section>
 
-<section id="installer" class="installer"><div class="frame">
+<section id="installer" class="installer"><div class="formes" aria-hidden="true"><i class="f royal" style="width:96vw;height:60vw;top:28%;left:2%;--flou:110px;--t:34s"></i><i class="f blanc" style="width:46vw;height:24vw;top:76%;left:-8%;--flou:70px;--r:65% 35% 70% 30%/60% 40% 60% 40%"></i><i class="f ciel" style="width:40vw;height:30vw;top:66%;right:-10%;--flou:80px;--t:24s"></i><i class="anneau" style="width:20vw;height:20vw;top:6%;left:-5%;--t:36s"></i><i class="f blanc" style="width:22vw;height:14vw;top:86%;right:8%;--flou:45px;--t:16s"></i></div><div class="frame">
   <div class="titre">
     <h2 class="rv">Installer en une commande</h2>
     <p class="rv" style="--d:80ms">Ouvre le Terminal (Cmd + Espace, tape «&nbsp;Terminal&nbsp;»), colle cette ligne, appuie sur Entrée.</p>
