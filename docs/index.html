@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="fr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%85%3C/text%3E%3C/svg%3E">
 <title>GlowUpData · Une petite beauté pour tes données ?</title>
 <meta name="description" content="GlowUpData explique chaque colonne de tes fichiers de données à ton IA. Gratuit, open source, et tout reste sur ton Mac.">
 <style>
@@ -17,7 +18,7 @@
   --bg:#0F1320; --surface:#171C2C; --sunk:#1F2538; --line:#2C3450;
   --ink:#E8ECF6; --muted:#9AA3BA; --accent:#7D98FF; --accent-ink:#0F1320; --accent-soft:#232E55;
   --ok:#4CC98E; --ok-soft:#173326; --warn:#F0B055; --warn-soft:#3A2C14; --l-calc:#B78AF0; color-scheme:dark}}
-*{box-sizing:border-box}
+*{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55}
 a{color:var(--accent)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
@@ -29,13 +30,16 @@ p{margin:0}
 .muted{color:var(--muted)}
 .mono,code,pre{font-family:var(--f-mono);font-size:.88em}
 header .wrap{display:flex;justify-content:space-between;align-items:center;padding-block:20px}
-.brand{font-family:var(--f-display);font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:19px;text-decoration:none;color:var(--ink)}
+.logo{display:inline-flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);border-radius:12px;padding:6px 10px 6px 12px;font-weight:800;letter-spacing:.04em;font-size:18px;line-height:1}
+.logo span{font-size:20px;transform:rotate(-8deg)}
+.hero .cmd{margin-top:4px}
 nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:15px}
 nav a:hover{color:var(--ink)}
 .btn{display:inline-block;border-radius:12px;padding:14px 24px;font-weight:600;text-decoration:none;font-size:16px}
 .btn.primary{background:var(--accent);color:var(--accent-ink)}
 .btn.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
-.hero{padding:72px 0 56px;display:grid;gap:26px;max-width:760px}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:26px;max-width:760px}
 .hero p.lead{font-size:21px;color:var(--muted);max-width:620px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .promises{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
@@ -85,7 +89,7 @@ table.csv th{color:var(--accent)}
 pre{margin:0;background:var(--sunk);border-radius:10px;padding:12px 14px;overflow:auto}
 .note{font-size:14px;color:var(--muted);margin-top:18px;max-width:760px}
 .cmd{display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 14px 14px 20px;max-width:760px}
-.cmd code{flex:1;font-size:15px;overflow-x:auto;white-space:nowrap;color:inherit}
+.cmd code{flex:1;font-size:15px;white-space:normal;overflow-wrap:anywhere;color:inherit;line-height:1.5}
 .cmd button{flex:none;border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;background:var(--accent);color:var(--accent-ink);cursor:pointer;min-height:44px}
 .cmd button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .apres{display:grid;gap:10px;max-width:760px;margin-top:22px;color:var(--muted);font-size:15px}
@@ -108,7 +112,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="brand" href="#">GlowUpData</a>
+  <a class="brand" href="#" aria-label="GlowUpData"><span class="logo">GUD<span aria-hidden="true">💅</span></span>GlowUpData</a>
   <nav><a href="#demo">Démo</a><a href="#installer">Installer</a><a class="gh" href="https://github.com/Ya-ahah/glowupdata">GitHub</a></nav>
 </div></header>
 
@@ -117,10 +121,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="hero">
     <h1>Une petite beauté pour tes données&nbsp;?</h1>
     <p class="lead">GlowUpData lit ton fichier de données et écrit, à côté, une fiche qui explique chaque colonne à ton IA&nbsp;: ce qu'elle veut dire, son unité, ses synonymes, ses liens avec les autres.</p>
-    <div class="ctas">
-      <a class="btn primary" href="#installer">L'installer sur mon Mac</a>
-      <a class="btn ghost" href="https://github.com/Ya-ahah/glowupdata">Voir le code</a>
+    <div class="cmd">
+      <code>curl -fsSL https://raw.githubusercontent.com/Ya-ahah/glowupdata/main/install.sh | bash</code>
+      <button type="button">Copier</button>
     </div>
+    <p class="muted" style="font-size:15px;margin-top:-10px">À coller dans le Terminal de ton Mac. <a href="#installer">Ce que fait cette commande</a> · <a href="https://github.com/Ya-ahah/glowupdata">Voir le code</a></p>
     <ul class="promises">
       <li>Gratuit et open source</li>
       <li>Tout reste sur ton Mac</li>
@@ -194,8 +199,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <h2>Installer en une commande</h2>
   <p class="intro">Ouvre le Terminal (Cmd + Espace, tape « Terminal », Entrée), colle cette ligne et appuie sur Entrée.</p>
   <div class="cmd">
-    <code id="cmd">curl -fsSL https://raw.githubusercontent.com/Ya-ahah/glowupdata/main/install.sh | bash</code>
-    <button type="button" id="copier">Copier</button>
+    <code>curl -fsSL https://raw.githubusercontent.com/Ya-ahah/glowupdata/main/install.sh | bash</code>
+    <button type="button">Copier</button>
   </div>
   <div class="apres">
     <p>Le script installe Ollama s'il manque, télécharge le modèle (environ 6 Go, une seule fois), range GlowUpData dans ton dossier <code>GlowUpData</code> et l'ouvre. Compte une dizaine de minutes. Il ne demande jamais ton mot de passe.</p>
@@ -227,13 +232,15 @@ bash install.sh</pre>
 </div></footer>
 <script>
 {
-  const b = document.getElementById("copier");
-  b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(document.getElementById("cmd").textContent); b.textContent = "Copié"; }
-    catch (e) { const r = document.createRange(); r.selectNodeContents(document.getElementById("cmd"));
-      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Cmd + C"; }
-    setTimeout(() => { b.textContent = "Copier"; }, 2000);
-  });
+  for (const b of document.querySelectorAll(".cmd button")) {
+    const code = b.parentElement.querySelector("code");
+    b.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(code.textContent); b.textContent = "Copié"; }
+      catch (e) { const r = document.createRange(); r.selectNodeContents(code);
+        const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Cmd + C"; }
+      setTimeout(() => { b.textContent = "Copier"; }, 2000);
+    });
+  }
 }
 </script>
 </body></html>
