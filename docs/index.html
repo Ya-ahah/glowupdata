@@ -58,8 +58,8 @@ code{font-family:var(--f-mono);font-size:.9em}
 .halo.v{background:var(--halo-v)}.halo.c{background:var(--halo-c)}
 
 /* Logo : carte collector avec le G (dessinée dans Figma) + le nom */
-.logo{display:inline-flex;align-items:center;gap:.45em;font-family:var(--f-display);font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1;text-decoration:none;color:var(--ink)}
-.logo .carte{width:1.55em;height:1.55em;transform:rotate(-6deg);transition:transform .3s ease;flex:none}
+.logo{display:inline-flex;align-items:center;gap:.32em;font-family:var(--f-display);font-weight:800;font-size:25px;letter-spacing:-.04em;line-height:.86;text-decoration:none;color:var(--ink);text-align:left}
+.logo .carte{height:1.72em;width:auto;aspect-ratio:280/334;transform:rotate(-5deg);transition:transform .3s ease;flex:none}
 .logo:hover .carte{transform:rotate(0)}
 
 /* Barre du haut */
@@ -174,7 +174,7 @@ table.csv th{color:var(--cyan);font-weight:600}
 .installer .cmd{margin:0 auto}
 .apres-cmd{max-width:62ch;margin:36px auto 0;color:var(--muted)}
 .fin{margin-top:clamp(72px,12vh,140px);display:grid;justify-items:center;gap:22px}
-.fin .logo{font-size:clamp(2.25rem,.5rem + 7.4vw,7.5rem)}
+.fin .logo{font-size:clamp(2.5rem,1rem + 6vw,6.5rem)}
 .fin .logo span{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pied{font-size:var(--step-small);color:var(--muted);display:flex;justify-content:center;gap:28px;flex-wrap:wrap}
 .pied a:hover{color:var(--ink)}
@@ -216,7 +216,7 @@ table.csv th{color:var(--cyan);font-weight:600}
 <body>
 
 <header class="frame top">
-  <a class="logo" href="#" aria-label="GlowUpData"><img class="carte" src="img/logo.svg" width="280" height="280" alt=""><span>GlowUpData</span></a>
+  <a class="logo" href="#" aria-label="GlowUpData"><img class="carte" src="img/logo.svg" width="280" height="334" alt=""><span>GlowUp<br>Data</span></a>
   <nav><a href="#demo">Ce que ça donne</a><a href="#etapes">Comment ça marche</a><a href="https://github.com/Ya-ahah/glowupdata">GitHub</a><a class="action" href="#installer">Installer</a></nav>
 </header>
 
@@ -334,7 +334,7 @@ table.csv th{color:var(--cyan);font-weight:600}
   </div>
   <p class="apres-cmd rv" style="--d:200ms">Compte une dizaine de minutes la première fois. Il faut macOS 14 ou plus récent, idéalement une puce Apple et 16 Go de mémoire. Pour mettre à jour, relance la même ligne.</p>
   <div class="fin">
-    <a class="logo" href="#" aria-label="Retour en haut"><img class="carte" src="img/logo.svg" width="280" height="280" alt=""><span>GlowUpData</span></a>
+    <a class="logo" href="#" aria-label="Retour en haut"><img class="carte" src="img/logo.svg" width="280" height="334" alt=""><span>GlowUp<br>Data</span></a>
     <p class="pied"><span>Licence Apache 2.0</span><a href="https://github.com/Ya-ahah/glowupdata">GitHub</a></p>
   </div>
 </div></section>
