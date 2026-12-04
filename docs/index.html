@@ -40,8 +40,10 @@ body{margin:0;color:var(--ink);font-family:var(--f-body);font-size:var(--step-bo
 /* Fond : nuit bleue ; la lumière arrive en formes diffuses à partir du 3e bloc */
 html{background:#040919}
 /* Gros grain par-dessus tout */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.22;mix-blend-mode:overlay;image-rendering:pixelated;background-size:360px 360px;
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.6;mix-blend-mode:overlay;image-rendering:pixelated;background-size:360px 360px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;opacity:.13;mix-blend-mode:screen;image-rendering:pixelated;background-size:240px 240px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .8 0 0 0 0 1 0 0 0 2.2 -1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--f-display);font-weight:500;letter-spacing:-.05em;line-height:.96;margin:0;text-wrap:balance}
