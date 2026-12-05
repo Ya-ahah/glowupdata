@@ -56,6 +56,8 @@ code{font-family:var(--f-mono);font-size:.9em}
 /* Logo : juste le nom, petit et léger */
 .logo{display:inline-flex;align-items:baseline;gap:.08em;font-family:var(--f-display);font-size:19px;letter-spacing:-.035em;line-height:1;text-decoration:none;color:var(--ink)}
 .logo b{font-weight:600}.logo span{font-weight:300;color:var(--glace)}
+.logo .etoiles{width:1.15em;height:1.15em;align-self:flex-start;margin:-.5em 0 0 .04em;flex:none;filter:drop-shadow(0 0 6px rgba(156,200,255,.45));transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.logo:hover .etoiles{transform:rotate(12deg) scale(1.08)}
 .top .logo{padding:9px 16px;border-radius:999px;background:rgba(3,5,12,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 
 /* Barre du haut */
@@ -223,7 +225,7 @@ table.csv th{color:var(--ciel);font-weight:600}
 <body>
 
 <header class="frame top">
-  <a class="logo" href="#" aria-label="GlowUpData"><b>GlowUp</b><span>Data</span></a>
+  <a class="logo" href="#" aria-label="GlowUpData"><b>GlowUp</b><span>Data</span><svg class="etoiles" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="chrome1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".32" stop-color="#AEB8CC"/><stop offset=".5" stop-color="#1B2236"/><stop offset=".62" stop-color="#E9F0FF"/><stop offset=".82" stop-color="#7E8AA6"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><g fill="url(#chrome1)"><path transform="translate(15 23) scale(14)" d="M0-1C.12-.12.12-.12 1 0C.12.12.12.12 0 1C-.12.12-.12.12-1 0C-.12-.12-.12-.12 0-1Z"/><path transform="translate(31 9) scale(7.5)" d="M0-1C.12-.12.12-.12 1 0C.12.12.12.12 0 1C-.12.12-.12.12-1 0C-.12-.12-.12-.12 0-1Z"/><path transform="translate(34 30) scale(4.2)" d="M0-1C.12-.12.12-.12 1 0C.12.12.12.12 0 1C-.12.12-.12.12-1 0C-.12-.12-.12-.12 0-1Z"/></g></svg></a>
   <nav><a href="#demo">Ce que ça donne</a><a href="#etapes">Comment ça marche</a><a href="https://github.com/Ya-ahah/glowupdata">GitHub</a><a class="action" href="#installer">Installer <span class="fleche">↗</span></a></nav>
 </header>
 
@@ -338,7 +340,7 @@ table.csv th{color:var(--ciel);font-weight:600}
   </div>
   <p class="apres-cmd rv" style="--d:200ms">Compte une dizaine de minutes la première fois. Il faut macOS 14 ou plus récent, idéalement une puce Apple et 16 Go de mémoire. Pour mettre à jour, relance la même ligne.</p>
   <div class="fin">
-    <a class="logo" href="#" aria-label="Retour en haut"><b>GlowUp</b><span>Data</span></a>
+    <a class="logo" href="#" aria-label="Retour en haut"><b>GlowUp</b><span>Data</span><svg class="etoiles" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="chrome2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".32" stop-color="#AEB8CC"/><stop offset=".5" stop-color="#1B2236"/><stop offset=".62" stop-color="#E9F0FF"/><stop offset=".82" stop-color="#7E8AA6"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><g fill="url(#chrome2)"><path transform="translate(15 23) scale(14)" d="M0-1C.12-.12.12-.12 1 0C.12.12.12.12 0 1C-.12.12-.12.12-1 0C-.12-.12-.12-.12 0-1Z"/><path transform="translate(31 9) scale(7.5)" d="M0-1C.12-.12.12-.12 1 0C.12.12.12.12 0 1C-.12.12-.12.12-1 0C-.12-.12-.12-.12 0-1Z"/><path transform="translate(34 30) scale(4.2)" d="M0-1C.12-.12.12-.12 1 0C.12.12.12.12 0 1C-.12.12-.12.12-1 0C-.12-.12-.12-.12 0-1Z"/></g></svg></a>
     <p class="pied"><span>Licence Apache 2.0</span><a href="https://github.com/Ya-ahah/glowupdata">GitHub</a></p>
   </div>
 </div></section>
